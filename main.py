@@ -1,12 +1,14 @@
-from actions import handle_harvest, plant_bush, plant_carrot
+from actions import handle_harvest, plant_bush, plant_carrot, plant_tree
 
 def work():
-    if get_pos_x() == 1:
+    if get_pos_x() <= 2:
+        if get_pos_x() % 2 == 0 and get_pos_y() % 2 == 0:
+            plant_tree()
         plant_bush()
     
-    if get_pos_x() >= 2:
+    if get_pos_x() >= 4:
         plant_carrot()
-    
+
     handle_harvest()
 
 def clean():

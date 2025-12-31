@@ -3,8 +3,12 @@ def handle_harvest():
         harvest()
 
 def plant_bush():
-    if get_entity_type() != Entities.Bush:
-        plant(Entities.Bush)
+    handle_harvest()
+    plant(Entities.Bush)
+
+def plant_tree():
+    handle_harvest()
+    plant(Entities.Tree)
 
 def plant_carrot():
     if get_ground_type() != Grounds.Soil:
